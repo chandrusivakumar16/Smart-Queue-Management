@@ -1,0 +1,462 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.qs{font-family:var(--font-sans);max-width:620px;margin:0 auto;padding:1rem}
+.tab-bar{display:flex;gap:6px;background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:5px;margin-bottom:1.25rem}
+.tab{flex:1;padding:7px 0;border:none;background:transparent;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;transition:all .18s}
+.tab.active{background:var(--color-background-primary);color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary)}
+.sec{display:none}.sec.active{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:12px}
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:1.25rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 8px;text-align:center}
+.stat-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat-lbl{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.badge{display:inline-block;padding:2px 8px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500}
+.bg{background:#EAF3DE;color:#3B6D11}
+.ba{background:#FAEEDA;color:#854F0B}
+.br{background:#FCEBEB;color:#A32D2D}
+.bb{background:#E6F1FB;color:#185FA5}
+.bt{background:#E1F5EE;color:#0F6E56}
+.bp{background:#EEEDFE;color:#3C3489}
+label{font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:5px;font-weight:500}
+input,select{width:100%;padding:8px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);margin-bottom:10px}
+.btn{padding:8px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;font-weight:500;cursor:pointer;background:transparent;color:var(--color-text-primary);transition:all .18s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-p{background:#378ADD;color:#fff;border-color:#378ADD}
+.btn-p:hover{background:#185FA5;border-color:#185FA5}
+.btn-r{background:#FCEBEB;color:#A32D2D;border-color:#F7C1C1}
+.btn-r:hover{background:#F7C1C1}
+.btn-g{background:#EAF3DE;color:#3B6D11;border-color:#C0DD97}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.tbl th{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-align:left;padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.tbl td{padding:8px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--color-background-secondary)}
+.avatar{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.progress-bar{height:5px;background:var(--color-background-secondary);border-radius:3px;margin:6px 0 2px}
+.pf{height:100%;border-radius:3px;background:#378ADD}
+.row-flex{display:flex;align-items:center;gap:8px}
+.sec-head{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem}
+.filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.fchip{padding:5px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:11px;font-weight:500;cursor:pointer;background:transparent;color:var(--color-text-secondary);transition:all .18s}
+.fchip.active{background:#E6F1FB;border-color:#378ADD;color:#185FA5}
+.modal-wrap{background:rgba(0,0,0,0.35);border-radius:var(--border-radius-lg);padding:2rem;display:none;align-items:center;justify-content:center;min-height:300px;margin-bottom:12px}
+.modal-wrap.show{display:flex}
+.modal{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;width:100%;max-width:380px}
+.notify-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.notify-row:last-child{border-bottom:none}
+.tog{width:36px;height:20px;border-radius:10px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);cursor:pointer;position:relative;transition:background .2s}
+.tog.on{background:#378ADD}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .2s}
+.tog.on::after{left:19px}
+.chart-bars{display:flex;gap:4px;align-items:flex-end;height:80px}
+.bar-col{flex:1;border-radius:2px 2px 0 0;min-height:4px;transition:height .3s}
+.bar-lbl{display:flex;justify-content:space-between;font-size:10px;color:var(--color-text-tertiary);margin-top:4px}
+.login-wrap{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:2rem;text-align:center;margin-bottom:12px}
+.login-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;max-width:320px;margin:0 auto;text-align:left}
+.alert{padding:9px 12px;border-radius:var(--border-radius-md);font-size:12px;margin-bottom:10px;display:none}
+.alert.show{display:block}
+.alert-s{background:#EAF3DE;color:#3B6D11;border:0.5px solid #C0DD97}
+.alert-e{background:#FCEBEB;color:#A32D2D;border:0.5px solid #F7C1C1}
+</style>
+
+<div class="qs">
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">QueueSmart — manager panel with full user booking data, live queue control, and analytics</h2>
+
+<div id="login-section">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)">
+    <div style="width:36px;height:36px;background:#E6F1FB;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="13" rx="2" stroke="#378ADD" stroke-width="1.4"/><path d="M5 4V2.5M13 4V2.5" stroke="#378ADD" stroke-width="1.4" stroke-linecap="round"/><path d="M1 8h16" stroke="#378ADD" stroke-width="1.4"/></svg>
+    </div>
+    <div><div style="font-size:15px;font-weight:500;color:var(--color-text-primary)">QueueSmart</div><div style="font-size:11px;color:var(--color-text-secondary)">Manager Control Panel</div></div>
+  </div>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div style="font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Manager login</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:1.25rem">Access to all booking data and controls</div>
+      <div class="alert alert-e" id="login-err">Invalid credentials. Try admin / admin123</div>
+      <label>Username</label><input id="uname" type="text" placeholder="manager username" />
+      <label>Password</label><input id="upass" type="password" placeholder="password" />
+      <label>Venue / Branch</label>
+      <select id="venue-sel">
+        <option value="hospital">City General Hospital</option>
+        <option value="govt">District Collector Office</option>
+        <option value="concert">Arena Concert Hall</option>
+        <option value="cultural">Heritage Cultural Centre</option>
+      </select>
+      <button class="btn btn-p" style="width:100%;margin-top:4px" onclick="doLogin()">Sign in</button>
+      <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:10px;text-align:center">Demo: admin / admin123</div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-section" style="display:none">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:36px;height:36px;background:#E6F1FB;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="13" rx="2" stroke="#378ADD" stroke-width="1.4"/><path d="M5 4V2.5M13 4V2.5" stroke="#378ADD" stroke-width="1.4" stroke-linecap="round"/><path d="M1 8h16" stroke="#378ADD" stroke-width="1.4"/></svg>
+      </div>
+      <div><div style="font-size:14px;font-weight:500;color:var(--color-text-primary)" id="mgr-venue-name">City General Hospital</div><div style="font-size:11px;color:var(--color-text-secondary)" id="mgr-name-lbl">Manager: Admin</div></div>
+    </div>
+    <button class="btn btn-r" style="font-size:11px;padding:6px 10px" onclick="doLogout()">Sign out</button>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="mTab('dashboard')">Dashboard</button>
+    <button class="tab" onclick="mTab('bookings')">Bookings</button>
+    <button class="tab" onclick="mTab('queue')">Queue</button>
+    <button class="tab" onclick="mTab('users')">Users</button>
+    <button class="tab" onclick="mTab('settings')">Settings</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="sec active" id="m-dashboard">
+    <div class="stat-row">
+      <div class="stat"><div class="stat-val" id="ds-total">0</div><div class="stat-lbl">Total bookings</div></div>
+      <div class="stat"><div class="stat-val" id="ds-waiting">0</div><div class="stat-lbl">Waiting</div></div>
+      <div class="stat"><div class="stat-val" id="ds-served">0</div><div class="stat-lbl">Served</div></div>
+      <div class="stat"><div class="stat-val" id="ds-cancelled">0</div><div class="stat-lbl">Cancelled</div></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Hourly booking volume</div>
+        <span class="badge bb" id="ds-date"></span>
+      </div>
+      <div class="chart-bars" id="dash-chart"></div>
+      <div class="bar-lbl"><span>9 AM</span><span>11 AM</span><span>1 PM</span><span>3 PM</span><span>5 PM</span></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px">Recent activity</div>
+      <div id="recent-activity"></div>
+    </div>
+  </div>
+
+  <!-- BOOKINGS -->
+  <div class="sec" id="m-bookings">
+    <div class="filter-bar" id="booking-filters">
+      <button class="fchip active" onclick="filterBookings('all',this)">All</button>
+      <button class="fchip" onclick="filterBookings('confirmed',this)">Confirmed</button>
+      <button class="fchip" onclick="filterBookings('waiting',this)">Waiting</button>
+      <button class="fchip" onclick="filterBookings('served',this)">Served</button>
+      <button class="fchip" onclick="filterBookings('cancelled',this)">Cancelled</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input type="text" id="search-input" placeholder="Search by name, token, dept..." style="margin:0;flex:1" oninput="searchBookings()" />
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="overflow-x:auto">
+        <table class="tbl" id="booking-table">
+          <thead><tr>
+            <th style="width:80px">Token</th>
+            <th style="width:110px">User</th>
+            <th style="width:90px">Dept</th>
+            <th style="width:70px">Time</th>
+            <th style="width:70px">Entry</th>
+            <th style="width:75px">Status</th>
+            <th style="width:80px">Action</th>
+          </tr></thead>
+          <tbody id="booking-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUEUE CONTROL -->
+  <div class="sec" id="m-queue">
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:12px;color:var(--color-text-primary)">Now serving</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div style="font-size:36px;font-weight:500;color:#378ADD" id="q-now">A-041</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-g" onclick="callNext()">Call next</button>
+          <button class="btn btn-r" onclick="skipToken()">Skip</button>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="pf" id="q-prog" style="width:45%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-secondary)">
+        <span id="q-prog-lbl">18 of 40 tokens served</span><span id="q-eta">Avg wait: 9 min</span>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary)">Queue list</div>
+      <div id="queue-list-mgr"></div>
+    </div>
+    <div class="card" id="lane-control-card" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Entry lane control</div>
+        <button class="btn btn-p" style="font-size:11px;padding:5px 10px" onclick="addLane()">+ Open lane</button>
+      </div>
+      <div id="lane-mgr-list"></div>
+    </div>
+  </div>
+
+  <!-- USERS -->
+  <div class="sec" id="m-users">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Registered users</span>
+      <button class="btn btn-p" style="font-size:11px;padding:6px 12px" onclick="showAddUser()">+ Add user</button>
+    </div>
+    <div class="modal-wrap" id="add-user-modal">
+      <div class="modal">
+        <div style="font-size:14px;font-weight:500;margin-bottom:1rem;color:var(--color-text-primary)">Add new user</div>
+        <label>Full name</label><input id="nu-name" placeholder="e.g. Ravi Kumar" />
+        <label>Phone</label><input id="nu-phone" placeholder="+91 98765 43210" />
+        <label>Email</label><input id="nu-email" placeholder="email@example.com" />
+        <label>Entry type</label>
+        <select id="nu-entry"><option>Standard</option><option>Fast Pass</option><option>Group</option></select>
+        <div class="alert alert-e" id="nu-err"></div>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button class="btn btn-p" style="flex:1" onclick="addUser()">Save user</button>
+          <button class="btn" style="flex:1" onclick="hideAddUser()">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="overflow-x:auto">
+        <table class="tbl" id="user-table">
+          <thead><tr>
+            <th style="width:120px">User</th>
+            <th style="width:100px">Contact</th>
+            <th style="width:60px">Bookings</th>
+            <th style="width:70px">Last visit</th>
+            <th style="width:70px">Status</th>
+            <th style="width:70px">Action</th>
+          </tr></thead>
+          <tbody id="user-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="sec" id="m-settings">
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:12px;color:var(--color-text-primary)">Slot configuration</div>
+      <label>Slot duration (minutes)</label>
+      <select id="cfg-slot"><option>10</option><option selected>20</option><option>30</option><option>45</option></select>
+      <label>Max per slot</label>
+      <select id="cfg-max"><option>1</option><option>3</option><option selected>5</option><option>10</option></select>
+      <label>Queue opens at</label>
+      <input type="time" id="cfg-open" value="09:00" />
+      <label>Queue closes at</label>
+      <input type="time" id="cfg-close" value="17:00" />
+      <button class="btn btn-p" onclick="saveConfig()">Save configuration</button>
+      <div class="alert alert-s" id="cfg-alert">Configuration saved.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:12px;color:var(--color-text-primary)">Notifications</div>
+      <div class="notify-row"><span style="font-size:12px;color:var(--color-text-primary)">SMS on booking confirmed</span><div class="tog on" id="tog-sms" onclick="toggleNot(this)"></div></div>
+      <div class="notify-row"><span style="font-size:12px;color:var(--color-text-primary)">Reminder 30 min before slot</span><div class="tog on" id="tog-rem" onclick="toggleNot(this)"></div></div>
+      <div class="notify-row"><span style="font-size:12px;color:var(--color-text-primary)">Alert when queue exceeds 20</span><div class="tog" id="tog-ovr" onclick="toggleNot(this)"></div></div>
+      <div class="notify-row"><span style="font-size:12px;color:var(--color-text-primary)">Fast pass lane alerts</span><div class="tog on" id="tog-fp" onclick="toggleNot(this)"></div></div>
+      <div class="notify-row" style="border:none"><span style="font-size:12px;color:var(--color-text-primary)">Daily summary report</span><div class="tog" id="tog-rpt" onclick="toggleNot(this)"></div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:12px;color:var(--color-text-primary)">Export data</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="exportData('csv')">Export bookings CSV</button>
+        <button class="btn" onclick="exportData('users')">Export users CSV</button>
+        <button class="btn" onclick="exportData('report')">Daily report PDF</button>
+      </div>
+      <div class="alert alert-s" id="exp-alert" style="margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const DB={
+  users:[
+    {id:1,name:'Arjun Sharma',phone:'+91 98400 11234',email:'arjun@mail.com',bookings:4,last:'Today',status:'active',entry:'Standard',initials:'AS',color:'#E6F1FB',tc:'#185FA5'},
+    {id:2,name:'Priya Nair',phone:'+91 99400 22345',email:'priya@mail.com',bookings:2,last:'Yesterday',status:'active',entry:'Fast Pass',initials:'PN',color:'#E1F5EE',tc:'#0F6E56'},
+    {id:3,name:'Rahul Verma',phone:'+91 97400 33456',email:'rahul@mail.com',bookings:7,last:'Today',status:'active',entry:'Group',initials:'RV',color:'#EEEDFE',tc:'#3C3489'},
+    {id:4,name:'Sneha Reddy',phone:'+91 96400 44567',email:'sneha@mail.com',bookings:1,last:'2 days ago',status:'active',entry:'Standard',initials:'SR',color:'#FAEEDA',tc:'#854F0B'},
+    {id:5,name:'Karan Mehta',phone:'+91 95400 55678',email:'karan@mail.com',bookings:3,last:'Today',status:'inactive',entry:'Fast Pass',initials:'KM',color:'#FAECE7',tc:'#993C1D'},
+  ],
+  bookings:[
+    {id:1,token:'A-038',user:'Arjun Sharma',dept:'General OPD',time:'9:00',entry:'Standard',status:'served',venue:'hospital'},
+    {id:2,token:'A-039',user:'Priya Nair',dept:'Cardiology',time:'9:20',entry:'Fast Pass',status:'served',venue:'hospital'},
+    {id:3,token:'A-040',user:'Rahul Verma',dept:'Orthopaedics',time:'9:40',entry:'Group',status:'served',venue:'hospital'},
+    {id:4,token:'A-041',user:'Sneha Reddy',dept:'General OPD',time:'10:00',entry:'Standard',status:'waiting',venue:'hospital'},
+    {id:5,token:'A-042',user:'Karan Mehta',dept:'Radiology',time:'10:20',entry:'Fast Pass',status:'confirmed',venue:'hospital'},
+    {id:6,token:'A-043',user:'Arjun Sharma',dept:'Cardiology',time:'10:40',entry:'Standard',status:'confirmed',venue:'hospital'},
+    {id:7,token:'A-044',user:'Priya Nair',dept:'Orthopaedics',time:'11:00',entry:'Standard',status:'confirmed',venue:'hospital'},
+    {id:8,token:'A-045',user:'Rahul Verma',dept:'General OPD',time:'11:20',entry:'Group',status:'confirmed',venue:'hospital'},
+  ]
+};
+let mgr={venue:'hospital',filter:'all',queueIdx:3};
+const vnames={hospital:'City General Hospital',govt:'District Collector Office',concert:'Arena Concert Hall',cultural:'Heritage Cultural Centre'};
+
+function doLogin(){
+  const u=document.getElementById('uname').value.trim();
+  const p=document.getElementById('upass').value.trim();
+  const v=document.getElementById('venue-sel').value;
+  if(u==='admin'&&p==='admin123'){
+    mgr.venue=v;
+    document.getElementById('login-section').style.display='none';
+    document.getElementById('panel-section').style.display='block';
+    document.getElementById('mgr-venue-name').textContent=vnames[v];
+    document.getElementById('mgr-name-lbl').textContent='Manager: Admin';
+    document.getElementById('lane-control-card').style.display=(v==='concert'||v==='cultural')?'block':'none';
+    renderDashboard();renderBookings();renderQueue();renderUsers();renderLanes();
+  } else {
+    const e=document.getElementById('login-err');e.style.display='block';e.classList.add('show');
+  }
+}
+function doLogout(){
+  document.getElementById('panel-section').style.display='none';
+  document.getElementById('login-section').style.display='block';
+  document.getElementById('uname').value='';document.getElementById('upass').value='';
+  document.getElementById('login-err').classList.remove('show');
+}
+function mTab(t){
+  const tabs=['dashboard','bookings','queue','users','settings'];
+  document.querySelectorAll('.tab-bar .tab').forEach((b,i)=>b.classList.toggle('active',tabs[i]===t));
+  tabs.forEach(s=>{const el=document.getElementById('m-'+s);if(el)el.classList.toggle('active',s===t)});
+}
+
+function renderDashboard(){
+  const bks=DB.bookings;
+  document.getElementById('ds-total').textContent=bks.length;
+  document.getElementById('ds-waiting').textContent=bks.filter(b=>b.status==='waiting'||b.status==='confirmed').length;
+  document.getElementById('ds-served').textContent=bks.filter(b=>b.status==='served').length;
+  document.getElementById('ds-cancelled').textContent=bks.filter(b=>b.status==='cancelled').length;
+  const d=new Date();document.getElementById('ds-date').textContent=d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const hts=[12,18,35,42,38,45,30,22,28,35];
+  const mx=Math.max(...hts);
+  document.getElementById('dash-chart').innerHTML=hts.map((h,i)=>`<div class="bar-col" style="height:${Math.round(h/mx*100)}%;background:${i===5?'#378ADD':'#B5D4F4'}"></div>`).join('');
+  const acts=[
+    {t:'A-040 served','u':'Rahul Verma','m':'Orthopaedics · 9:40',badge:'bg',bl:'Served'},
+    {t:'A-041 called','u':'Sneha Reddy','m':'General OPD · 10:00',badge:'ba',bl:'Now serving'},
+    {t:'A-042 confirmed','u':'Karan Mehta','m':'Radiology · 10:20',badge:'bb',bl:'Confirmed'},
+    {t:'New user added','u':'Priya Nair','m':'Fast Pass · Today',badge:'bt',bl:'Registered'},
+  ];
+  document.getElementById('recent-activity').innerHTML=acts.map(a=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:7px;height:7px;border-radius:50%;background:#378ADD;flex-shrink:0"></div>
+        <div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary)">${a.t}</div><div style="font-size:11px;color:var(--color-text-secondary)">${a.m}</div></div>
+      </div>
+      <span class="badge ${a.badge}">${a.bl}</span>
+    </div>`).join('');
+}
+
+function getStatusBadge(s){
+  if(s==='served')return'<span class="badge bg">Served</span>';
+  if(s==='waiting')return'<span class="badge ba">Waiting</span>';
+  if(s==='confirmed')return'<span class="badge bb">Confirmed</span>';
+  if(s==='cancelled')return'<span class="badge br">Cancelled</span>';
+  return s;
+}
+function getEntryBadge(e){
+  if(e==='Fast Pass')return'<span class="badge bb">Fast Pass</span>';
+  if(e==='Group')return'<span class="badge bp">Group</span>';
+  return'<span class="badge" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">Standard</span>';
+}
+let bFilter='all',bSearch='';
+function filterBookings(f,el){bFilter=f;document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderBookings();}
+function searchBookings(){bSearch=document.getElementById('search-input').value.toLowerCase();renderBookings();}
+function renderBookings(){
+  let bks=DB.bookings;
+  if(bFilter!=='all')bks=bks.filter(b=>b.status===bFilter);
+  if(bSearch)bks=bks.filter(b=>b.token.toLowerCase().includes(bSearch)||b.user.toLowerCase().includes(bSearch)||b.dept.toLowerCase().includes(bSearch));
+  document.getElementById('booking-tbody').innerHTML=bks.map(b=>`
+    <tr>
+      <td style="font-weight:500;color:#185FA5">${b.token}</td>
+      <td title="${b.user}" style="overflow:hidden;text-overflow:ellipsis">${b.user}</td>
+      <td title="${b.dept}" style="overflow:hidden;text-overflow:ellipsis">${b.dept}</td>
+      <td>${b.time}</td>
+      <td>${getEntryBadge(b.entry)}</td>
+      <td>${getStatusBadge(b.status)}</td>
+      <td>
+        ${b.status!=='served'&&b.status!=='cancelled'?`<button class="btn btn-g" style="font-size:10px;padding:3px 7px" onclick="markServed(${b.id})">Serve</button>
+        <button class="btn btn-r" style="font-size:10px;padding:3px 6px;margin-left:3px" onclick="cancelBook(${b.id})">X</button>`:'<span style="font-size:11px;color:var(--color-text-tertiary)">—</span>'}
+      </td>
+    </tr>`).join('');
+}
+function markServed(id){
+  const b=DB.bookings.find(x=>x.id===id);
+  if(b){b.status='served';renderBookings();renderDashboard();renderQueue();}
+}
+function cancelBook(id){
+  const b=DB.bookings.find(x=>x.id===id);
+  if(b){b.status='cancelled';renderBookings();renderDashboard();renderQueue();}
+}
+
+let qServing=41;
+function renderQueue(){
+  const q=DB.bookings.filter(b=>b.status==='waiting'||b.status==='confirmed');
+  const done=DB.bookings.filter(b=>b.status==='served').length;
+  const total=DB.bookings.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('q-prog').style.width=pct+'%';
+  document.getElementById('q-prog-lbl').textContent=`${done} of ${total} tokens served`;
+  document.getElementById('q-now').textContent='A-0'+qServing;
+  document.getElementById('queue-list-mgr').innerHTML=q.slice(0,6).map((b,i)=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:24px;height:24px;border-radius:50%;background:${i===0?'#E6F1FB':'var(--color-background-secondary)'};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:${i===0?'#185FA5':'var(--color-text-secondary)'};">${i+1}</div>
+        <div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary)">${b.token} · ${b.user}</div><div style="font-size:11px;color:var(--color-text-secondary)">${b.dept} · ${b.time}</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">${getEntryBadge(b.entry)}${getStatusBadge(b.status)}</div>
+    </div>`).join('');
+}
+function callNext(){
+  const nxt=DB.bookings.find(b=>b.status==='confirmed');
+  if(nxt){nxt.status='waiting';qServing++;renderQueue();renderBookings();renderDashboard();}
+}
+function skipToken(){
+  const cur=DB.bookings.find(b=>b.status==='waiting');
+  if(cur){cur.status='cancelled';renderQueue();renderBookings();renderDashboard();}
+}
+
+const lanes=[{id:1,name:'Lane 1',gate:'Gate A',status:'open'},{id:2,name:'Lane 2',gate:'Gate B',status:'open'},{id:3,name:'Fast Pass',gate:'VIP',status:'active'},{id:4,name:'Lane 3',gate:'Gate C',status:'paused'}];
+function renderLanes(){
+  document.getElementById('lane-mgr-list').innerHTML=lanes.map(l=>{
+    const sc=l.status==='open'?'bt':l.status==='active'?'bb':'ba';
+    return`<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+      <div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary)">${l.name} · ${l.gate}</div></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="badge ${sc}">${l.status}</span>
+      <button class="btn" style="font-size:10px;padding:3px 7px" onclick="toggleLane(${l.id})">${l.status==='paused'?'Open':'Pause'}</button></div>
+    </div>`;}).join('');
+}
+function toggleLane(id){const l=lanes.find(x=>x.id===id);if(l){l.status=l.status==='paused'?'open':'paused';renderLanes();}}
+function addLane(){lanes.push({id:lanes.length+1,name:'Lane '+(lanes.length+1),gate:'Gate '+String.fromCharCode(64+lanes.length+1),status:'open'});renderLanes();}
+
+function renderUsers(){
+  document.getElementById('user-tbody').innerHTML=DB.users.map(u=>`
+    <tr>
+      <td><div class="row-flex"><div class="avatar" style="background:${u.color};color:${u.tc}">${u.initials}</div><span style="font-size:12px;overflow:hidden;text-overflow:ellipsis;max-width:70px;display:inline-block">${u.name}</span></div></td>
+      <td style="font-size:11px;color:var(--color-text-secondary);overflow:hidden;text-overflow:ellipsis">${u.phone}</td>
+      <td style="text-align:center;font-weight:500">${u.bookings}</td>
+      <td style="font-size:11px;color:var(--color-text-secondary)">${u.last}</td>
+      <td>${u.status==='active'?'<span class="badge bg">Active</span>':'<span class="badge br">Inactive</span>'}</td>
+      <td><button class="btn ${u.status==='active'?'btn-r':''}" style="font-size:10px;padding:3px 7px" onclick="toggleUser(${u.id})">${u.status==='active'?'Block':'Unblock'}</button></td>
+    </tr>`).join('');
+}
+function toggleUser(id){const u=DB.users.find(x=>x.id===id);if(u){u.status=u.status==='active'?'inactive':'active';renderUsers();}}
+function showAddUser(){document.getElementById('add-user-modal').classList.add('show');document.getElementById('nu-err').style.display='none';}
+function hideAddUser(){document.getElementById('add-user-modal').classList.remove('show');}
+function addUser(){
+  const n=document.getElementById('nu-name').value.trim();
+  const p=document.getElementById('nu-phone').value.trim();
+  const e=document.getElementById('nu-email').value.trim();
+  const et=document.getElementById('nu-entry').value;
+  const err=document.getElementById('nu-err');
+  if(!n||!p){err.textContent='Name and phone are required.';err.style.display='block';err.classList.add('show');return;}
+  const ini=n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const colors=[['#E6F1FB','#185FA5'],['#E1F5EE','#0F6E56'],['#EEEDFE','#3C3489'],['#FAEEDA','#854F0B'],['#FAECE7','#993C1D']];
+  const c=colors[DB.users.length%colors.length];
+  DB.users.push({id:DB.users.length+1,name:n,phone:p,email:e,bookings:0,last:'Today',status:'active',entry:et,initials:ini,color:c[0],tc:c[1]});
+  hideAddUser();renderUsers();renderDashboard();
+  document.getElementById('nu-name').value='';document.getElementById('nu-phone').value='';document.getElementById('nu-email').value='';
+}
+
+function saveConfig(){const a=document.getElementById('cfg-alert');a.style.display='block';a.classList.add('show');setTimeout(()=>a.classList.remove('show'),2500);}
+function toggleNot(el){el.classList.toggle('on');}
+function exportData(type){
+  const a=document.getElementById('exp-alert');
+  const msgs={csv:'Bookings CSV exported (demo)',users:'Users CSV exported (demo)',report:'Daily report generated (demo)'};
+  a.textContent=msgs[type];a.style.display='block';a.classList.add('show');setTimeout(()=>a.classList.remove('show'),2500);
+}
+</script>
